@@ -11,6 +11,7 @@ const {
   ButtonStyle,
   ComponentType,
 } = require('discord.js');
+const { PREFIX } = require('../prefix/config');
 
 const FIELD_LIMIT = 1024;
 
@@ -140,7 +141,11 @@ function buildHomeEmbed() {
     .setTitle('📖  TUN PnW Mailing Bot — Help')
     .setDescription(
       'Click a category button below to see its commands.\n\n' +
-        CATEGORIES.map((c) => `${c.emoji} **${c.label}** — ${c.description}`).join('\n')
+        CATEGORIES.map((c) => `${c.emoji} **${c.label}** — ${c.description}`).join('\n') +
+        `\n\n💬 **No slash commands? Use \`${PREFIX}\` instead.** Every command also works as ` +
+        `\`${PREFIX}recruit\`, \`${PREFIX}help\` and so on. Missing details? I'll open a form. ` +
+        `Add \`name:value\` to set options directly, or end with \`?\` to get the form.\n` +
+        '🔒 Private replies arrive in your DMs.'
     )
     .setColor(0x3498db)
     .setFooter({ text: 'Click a category button to see its commands' });
